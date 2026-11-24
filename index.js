@@ -36,6 +36,15 @@ async function run() {
             const result = await postCollection.insertOne(data)
             res.send(result)
         })
+
+        app.get('/api/posts', async (req, res) =>{
+            try{
+                const result = await postCollection.find().sort({createdAt: -1}).toArray()
+                res.send(result)
+            }catch(error){
+                res.status(500).send({message:'Error fetching posts'})
+            }
+        })
        
 
 
