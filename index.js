@@ -56,7 +56,7 @@ async function run() {
 
 
         await client.db('admin').command({ ping: 1 })
-        console.log("MongoDB connected successfully!");
+        console.log("MongoDB connected successfully");
     } finally {
         //await client.close();
     }
