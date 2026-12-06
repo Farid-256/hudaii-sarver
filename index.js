@@ -66,6 +66,21 @@ async function run() {
                 res.status(500).send({message:'Error fetching comments'})
             }
         })
+
+
+
+
+        app.delete('/api/deleteComments/:id', async (req, res) =>{
+            const {id} = req.params
+            const result = await commentCollection.deleteOne({_id: new ObjectId(id)})
+            res.send(result)
+        })
+
+        app.delete('/api/deletePosts/:id', async(req, res) =>{
+            const {id} = req.params
+            const result = await postCollection.deleteOne({_id: new ObjectId(id)})
+            res.send(result)
+        })
        
 
 
