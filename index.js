@@ -31,6 +31,8 @@ async function run() {
         const database = client.db('hudaii')
         const postCollection = database.collection('posts')
 
+        
+
         app.post('/api/posts', async(req, res) =>{
             const data = req.body
             const result = await postCollection.insertOne(data)
