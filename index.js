@@ -30,14 +30,24 @@ async function run() {
         await client.connect()
         const database = client.db('hudaii')
         const postCollection = database.collection('posts')
+        const commentCollection = database.collection('comments')
 
         
-
+        //post method
         app.post('/api/posts', async(req, res) =>{
             const data = req.body
             const result = await postCollection.insertOne(data)
             res.send(result)
         })
+
+        app.post('/api/comments', async(req, res) =>{
+            const data = req.body
+            const result = await commentCollection.insertOne(data)
+            res.send(result)
+        })
+
+
+
 
         app.get('/api/posts', async (req, res) =>{
             try{
@@ -45,6 +55,15 @@ async function run() {
                 res.send(result)
             }catch(error){
                 res.status(500).send({message:'Error fetching posts'})
+            }
+        })
+
+        app.get('/api/comments', async (req, res) =>{
+            try{
+                const result = await commentCollection.find().toArray()
+                res.send(result)
+            }catch(error){
+                res.status(500).send({message:'Error fetching comments'})
             }
         })
        
